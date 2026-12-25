@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nexora demo</title>
-<meta name="description" content="Your Google apps, an assistant and a clock, in one place. A browser demo with sample data.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Your Google apps, an assistant and a clock, run by a letter N in a small space café. A browser demo with sample data.">
+<meta name="theme-color" content="#cfc2ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1248" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="stage">
   <aside class="side">
-    <img src="icon.png" alt="" width="72" height="72">
-    <h1>Nexora</h1>
-    <p>Your Google apps, an assistant and a clock, in one iPhone app.</p>
-    <h2>Ask it to</h2>
+    <h1 class="sign" data-app>Nexora</h1>
+    <p>Your Google apps, an assistant and a clock in one iPhone app, run by a letter N.</p>
+    <h2>Give <span data-palname>Nex</span> an order</h2>
     <div id="ideas"></div>
-    <p class="fine">This is a browser demo with sample data. It isn’t connected to Google, nothing is sent, and the assistant follows a set of built-in commands.</p>
-    <button class="plain" data-a="reset">Start over</button>
+    <p class="fine">This is a browser demo with sample data. It isn’t connected to Google and no email is sent. Connect the free online AI in the assistant for real answers.</p>
+    <button class="btn plain" data-a="reset">Start over</button>
   </aside>
   <div class="phone" id="phone">
     <div class="status" aria-hidden="true"><span id="now"></span></div>
     <main id="screen"></main>
     <div id="bottom" hidden>
-      <button class="ask glass" data-a="assistant"></button>
-      <nav class="tabs glass" id="tabs" aria-label="Sections"></nav>
+      <button class="ask" data-a="assistant"></button>
+      <nav class="tabs" id="tabs" aria-label="Sections"></nav>
     </div>
     <div id="notice" role="status"></div>
     <div id="sheet"></div>

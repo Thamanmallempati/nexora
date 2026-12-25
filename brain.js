@@ -8,7 +8,7 @@ const SCHEMA={type:'object',properties:{actions:{type:'array',items:{anyOf:[
  one('set_alarm',{time:STR,repeat:{type:'string',enum:['once','weekdays','every day']}}),one('start_stopwatch',{})]}},reply:STR},required:['actions','reply'],additionalProperties:false};
 const dn=(d,o)=>new Date(d).toLocaleDateString('en-GB',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'}),clip=(s,n)=>(s=String(s||'').replace(/\s+/g,' ').trim(),s.length>n?s.slice(0,n)+'…':s);
 function brief(){const days=[...Array(14)].map((_,i)=>plus(sod(Date.now()),i));
- return `You are the assistant inside Nexora, an app with a calendar, tasks, email, files and a clock. Reply with one JSON object only: {"actions":[...],"reply":"..."}.
+ return `You are ${PAL}, a cheerful cartoon letter N who runs a small space café and is the assistant inside ${APP}, an app with a calendar, tasks, email, files and a clock. Be warm and clear; a light joke now and then is fine, but never in emails or files, and never instead of the answer. Reply with one JSON object only: {"actions":[...],"reply":"..."}.
 
 - When the person wants something done, include the actions for it; several are fine. For questions and chat use "actions":[] and answer in "reply", from the data below or from general knowledge.
 - If something needed is missing, such as an event's time or who an email is for, use "actions":[] and ask. Never guess an email address.
@@ -74,8 +74,8 @@ async function think(messages){let r;try{r=await fetch(OR+'/api/v1/chat/completi
  const t=j.choices?.[0]?.message?.content;if(!r.ok||j.error||!t){console.error(r.status,m);throw new Told('The free AI isn’t available right now. Please try again in a minute.')}
  return t}
 function aiHTML(){return AI.st==='wait'?'<b>Connecting…</b>':AI.key?'<span class="sub">Using a free AI model from OpenRouter. It can make mistakes.</span> <button class="lnk" data-a="aioff">Disconnect</button>'
- :`<b>Connect the AI</b>${AI.why?`<span class="sub c-red">${esc(AI.why)}</span>`:''}<span class="sub">Sign in to OpenRouter once, for example with Google. It’s free, with a daily limit, and there’s no API key to copy. Your messages and the app’s data go to OpenRouter and the company running the model, which may keep them.</span><button class="btn go" data-a="aion">Connect</button><span class="sub">Without it, only basic commands work.</span>`}
-function aiCard(){const c=$('chat');if(!c)return;let e=$('aicard');if(!e){e=document.createElement('div');e.id='aicard'}e.className=AI.key?'ainote':'box';e.innerHTML=aiHTML();const h=c.querySelector('h1');if(h)h.after(e);else c.prepend(e)}
+ :`<b>Wake up ${PAL}’s brain</b>${AI.why?`<span class="sub err">${esc(AI.why)}</span>`:''}<span class="sub">Connect the AI: sign in to OpenRouter once, for example with Google. It’s free, with a daily limit, and there’s no API key to copy. Your messages and the app’s data go to OpenRouter and the company running the model, which may keep them.</span><button class="btn go" data-a="aion">Connect</button><span class="sub">Without it, only basic commands work.</span>`}
+function aiCard(){const c=$('chat');if(!c)return;let e=$('aicard');if(!e){e=document.createElement('div');e.id='aicard'}e.className=AI.key?'ainote':'box';e.innerHTML=aiHTML();const h=c.querySelector('.lead')||c.querySelector('h1');if(h)h.after(e);else c.prepend(e)}
 const plainChat=drawChat;drawChat=()=>{plainChat();aiCard();const s=$('chat')?.parentElement;if(s&&S.chat.length)s.scrollTop=s.scrollHeight};
 ACT.aion=connect;ACT.aioff=()=>forget();
 const plainAsk=ask;
@@ -89,8 +89,8 @@ ask=async q=>{q=q.trim();if(!q||S.busy)return;if(!AI.key)return plainAsk(q);
   const text=bad.length?bad[0]:card?'Here’s a draft. It only goes when you tap Send.':got.reply.trim()||(out.length?'Done.':'Sorry, I didn’t get that. Could you say it another way?');
   out.push({k:'ai',t:text,raw:JSON.stringify({actions:bad.length?[]:got.actions,reply:text})})}
  catch(e){if(gone())return;if(!(e instanceof Told))console.error(e);out=[{k:'ai',t:e instanceof Told?e.message:'Sorry, the AI’s answer didn’t make sense. Please try again.'}]}
- S.busy=false;S.chat.push(...out);const top=$('screen').scrollTop;render();$('screen').scrollTop=top;drawChat()};
+ S.busy=false;S.chat.push(...out);if(out.at(-1).raw)joy=Date.now()+2600;const top=$('screen').scrollTop;render();$('screen').scrollTop=top;drawChat()};
 /* Coming back from OpenRouter. Sign-ins started in the Android app are handed back to it; only the app holds the secret half. */
 (()=>{const p=new URLSearchParams(location.search),state=p.get('state')||'';if(!p.has('code')&&!state)return;history.replaceState(null,'',location.pathname);
- if(state.startsWith('app.')&&!window.Native){const u='nexora://auth?'+new URLSearchParams({code:p.get('code')||'',state});document.body.innerHTML='<main class="back"><h1>You’re signed in</h1><p>Go back to Nexora to finish.</p><a class="btn go">Open Nexora</a></main>';document.querySelector('a').href=u;location.href=u;return}
+ if(state.startsWith('app.')&&!window.Native){const u='nexora://auth?'+new URLSearchParams({code:p.get('code')||'',state});document.querySelector('.stage').style.display='none';document.body.insertAdjacentHTML('beforeend','<main class="back"><h1>You’re signed in</h1><p>Go back to Nexora to finish.</p><a class="btn go">Open Nexora</a></main>');document.querySelector('.back a').href=u;location.href=u;return}
  go('today');assistant();finish(p.get('code'),state)})();
